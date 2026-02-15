@@ -2,6 +2,8 @@
 
 A retro-styled decentralized application for interacting with the RetroToken ERC20 contract. This DApp allows users to mint, burn, and transfer tokens with a vibrant retro-themed user interface.
 
+**Live Demo**: https://retro-token.vercel.app/
+
 ![RetroToken Interface](./frontend/public/retrotoken.png)
 
 ## 🚀 Overview
@@ -43,7 +45,8 @@ The application features a nostalgic retro design with vibrant colors, pixelated
     <td>
       <img src="https://img.shields.io/badge/The_Graph-6747ED?style=for-the-badge&logo=thegraph&logoColor=white" alt="The Graph" /><br/>
       <img src="https://img.shields.io/badge/Goldsky-000000?style=for-the-badge&logo=ethereum&logoColor=white" alt="Goldsky" /><br/>
-      <img src="https://img.shields.io/badge/Hardhat_Ignition-FFD700?style=for-the-badge&logo=ethereum&logoColor=black" alt="Hardhat Ignition" />
+      <img src="https://img.shields.io/badge/Hardhat_Ignition-FFD700?style=for-the-badge&logo=ethereum&logoColor=black" alt="Hardhat Ignition" /><br/>
+      <img src="https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel" />
     </td>
   </tr>
 </table>
@@ -131,7 +134,7 @@ npm run deploy
 
 ### Prerequisites
 
-- Node.js (v16+)
+- Node.js (v18+)
 - npm or yarn
 - MetaMask or another Ethereum wallet browser extension
 
@@ -187,11 +190,17 @@ npm install
 
 ```bash
 NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID=your_walletconnect_project_id
+NEXT_PUBLIC_CONTRACT_ADDRESS=your_deployed_contract_address
+NEXT_PUBLIC_CHAIN_ID=11155111
 ```
+
+> **Note**: `NEXT_PUBLIC_CONTRACT_ADDRESS` and `NEXT_PUBLIC_CHAIN_ID` are automatically set by the deploy scripts. You only need to set them manually for Vercel or other hosted deployments.
 
 ### Running Locally
 
-1. Start a local Hardhat node (in the contracts-hardhat directory):
+All commands below run from the `contracts-hardhat/` directory:
+
+1. Start a local Hardhat node:
 ```bash
 npm run node
 ```
@@ -217,10 +226,10 @@ npm run deploy:sepolia
 
 2. Verify the contract on Etherscan:
 ```bash
-npm run verify YOUR_CONTRACT_ADDRESS
+npm run verify -- YOUR_CONTRACT_ADDRESS
 ```
 
-3. The frontend will automatically update with the deployed contract address
+> **Note**: The deploy script automatically copies the ABI and updates `frontend/.env.local` with the contract address and chain ID.
 
 ### Additional Hardhat Commands
 This project demonstrates a basic Hardhat use case. Try running some of the following tasks:
