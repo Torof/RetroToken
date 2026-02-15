@@ -87,12 +87,22 @@ export default function ActionPanel({
           
           {/* Only show cursor */}
           {isAmountFocused && (
-            <span 
+            <span
               className="retro-cursor absolute top-1/2 transform -translate-y-1/2 z-10"
-              style={{ 
-                left: `calc(2rem + ${amount.length * 0.65}ch)`, // Approximate character width
+              style={{
+                left: `calc(2rem + ${amount.length * 0.65}ch)`,
               }}
             ></span>
+          )}
+
+          {/* Tutorial tooltip */}
+          {!amount && !isAmountFocused && (
+            <div className="tutorial-tooltip">
+              <div className="tutorial-bubble">
+                Enter an amount to {action}
+              </div>
+              <div className="tutorial-arrow" />
+            </div>
           )}
         </div>
       </div>

@@ -38,24 +38,50 @@ export default function Home() {
       
       <div className="flex flex-col md:flex-row">
         {/* Sidebar at extreme left */}
-        <div className="w-full md:w-1/5 px-4 md:pl-8 py-8">
-          <ClientOnly>
-            {/* Pass props directly, don't use type from import */}
-            <TokenInfo 
-              shouldRefresh={shouldRefreshInfo} 
-              onRefreshComplete={handleInfoRefreshComplete} 
-            />
-          </ClientOnly>
+        <div className="w-full md:w-1/5 px-4 md:pl-8 py-4 md:py-8">
+          <div className="retro-terminal mb-6">
+            <h2 className="text-sm md:text-xl mb-3 text-retroPink">PORTFOLIO PROJECT</h2>
+            <p className="text-retroWhite text-base md:text-lg mb-3 md:mb-4">
+              This DApp demonstrates full-stack blockchain development:
+            </p>
+            <ul className="space-y-2 text-base md:text-lg">
+              <li className="flex items-start gap-2">
+                <span className="text-retroYellow shrink-0">{'>'}</span>
+                <span className="text-retroWhite">Writing and deploying a <span className="text-retroYellow">smart contract</span> on Ethereum</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-retroYellow shrink-0">{'>'}</span>
+                <span className="text-retroWhite">Connecting a <span className="text-retroPink">crypto wallet</span> to a web app</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-retroYellow shrink-0">{'>'}</span>
+                <span className="text-retroWhite">Minting, burning and transferring <span className="text-retroYellow">ERC20 tokens</span></span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-retroYellow shrink-0">{'>'}</span>
+                <span className="text-retroWhite">Indexing blockchain data with a <span className="text-retroBlue">subgraph</span> for real-time history</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="hidden md:block">
+            <ClientOnly>
+              <TokenInfo
+                shouldRefresh={shouldRefreshInfo}
+                onRefreshComplete={handleInfoRefreshComplete}
+              />
+            </ClientOnly>
+          </div>
         </div>
         
         {/* Main content with constrained width */}
         <div className="md:w-4/5 py-8">
           <div className="max-w-3xl mx-auto px-4">
-            <h1 className="text-center text-2xl mb-6 text-retroYellow">RetroToken Terminal</h1>
-            
+            <h1 className="text-center text-lg md:text-2xl mb-6 text-retroYellow">RetroToken Terminal</h1>
+
             <ClientOnly>
-              <AppContent 
-                setShouldRefreshInfo={setShouldRefreshInfo} 
+              <AppContent
+                setShouldRefreshInfo={setShouldRefreshInfo}
               />
             </ClientOnly>
           </div>
@@ -242,8 +268,8 @@ function AppContent({ setShouldRefreshInfo }: AppContentProps) {
               </div>
             </div>
           ) : transactions.length > 0 ? (
-            <TransactionHistory 
-              transactions={transactions} 
+            <TransactionHistory
+              transactions={transactions}
               getExplorerUrl={getExplorerUrl}
             />
           ) : (

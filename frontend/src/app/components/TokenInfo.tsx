@@ -58,7 +58,7 @@ export default function TokenInfo({
   }, [shouldRefresh, refetchName, refetchSymbol, refetchTotalSupply, refetchDecimals, onRefreshComplete]);
 
   return (
-    <div className="retro-terminal h-full">
+    <div className="retro-terminal">
       <h2 className="text-xl mb-4 text-retroPink text-center md:text-left">TOKEN INFO</h2>
       
       <div className="space-y-4">

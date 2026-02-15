@@ -25,6 +25,7 @@ body {
   font-family: var(--font-vt323), 'Pixel', monospace;
   min-height: 100vh;
   image-rendering: pixelated;
+  padding-bottom: 2.5rem;
 }
 
 h1, h2, h3, button, .retro-heading {
@@ -66,7 +67,7 @@ h1, h2, h3, button, .retro-heading {
 
 /* Retro terminal container */
 .retro-terminal {
-  @apply bg-retroDark border-4 rounded-lg p-5 relative overflow-hidden;
+  @apply bg-retroDark border-4 rounded-lg p-5 relative;
   border-image: linear-gradient(45deg, theme('colors.retroPurple'), theme('colors.retroPink'), theme('colors.retroYellow'), theme('colors.retroBlue')) 1;
   box-shadow: 0 0 15px theme('colors.retroPink'), inset 0 0 10px theme('colors.retroPurple');
 }
@@ -204,3 +205,78 @@ nav.retro-terminal {
   -webkit-text-fill-color: transparent;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
 }
+
+/* Tech stack footer bar */
+.tech-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  background: rgba(30, 9, 51, 0.95);
+  border-top: 2px solid theme('colors.retroPurple');
+  box-shadow: 0 -2px 10px rgba(138, 43, 226, 0.3);
+  padding: 0.4rem 1rem;
+}
+
+.tech-footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  font-family: var(--font-vt323), monospace;
+  font-size: 0.95rem;
+}
+
+.tech-separator::after {
+  content: '·';
+  color: theme('colors.retroWhite');
+  opacity: 0.3;
+}
+
+.tech-divider {
+  color: theme('colors.retroPurple');
+  opacity: 0.6;
+}
+
+/* Tutorial tooltip */
+.tutorial-tooltip {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.5rem);
+  transform: translateY(-50%);
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  animation: tooltip-nudge 1.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.tutorial-bubble {
+  background: theme('colors.retroPink');
+  color: theme('colors.retroDark');
+  font-family: var(--font-press-start-2p), 'Pixel', monospace;
+  font-size: 0.6rem;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  box-shadow: 0 0 12px theme('colors.retroPink'), 0 0 24px rgba(255, 46, 151, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tutorial-arrow {
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 6px solid theme('colors.retroPink');
+}
+
+@keyframes tooltip-nudge {
+  0%, 100% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(-50%) translateX(-6px); }
+}
+

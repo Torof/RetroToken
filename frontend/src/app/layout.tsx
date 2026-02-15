@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { VT323, Press_Start_2P } from 'next/font/google';
 import './globals.css';
 import { Web3Provider } from './providers/Web3Provider';
+import TechShowcase from './components/TechShowcase';
 
 // Load retro fonts
 const vt323 = VT323({
@@ -31,7 +32,10 @@ export default function RootLayout({
       <body className={`${vt323.variable} ${pressStart2P.variable}`}>
         <div className="pixel-effect"></div>
         <div className="retro-scanlines"></div>
-        <Web3Provider>{children}</Web3Provider>
+        <Web3Provider>
+          {children}
+          <TechShowcase />
+        </Web3Provider>
       </body>
     </html>
   );

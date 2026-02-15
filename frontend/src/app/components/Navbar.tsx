@@ -5,8 +5,8 @@ import { ConnectButton } from '@rainbow-me/rainbowkit';
 export default function Navbar() {
   return (
     <nav className="retro-terminal mb-6 py-3">
-      <div className="container mx-auto flex justify-between items-center">
-        <div className="text-xl font-retroHeading text-retroPink">RetroToken</div>
+      <div className="container mx-auto flex justify-between items-center gap-2">
+        <div className="text-sm md:text-xl font-retroHeading text-retroPink shrink-0">RetroToken</div>
         <ConnectButton.Custom>
           {({
             account,
