@@ -1,0 +1,15 @@
+{
+  "name": "retrotoken-subgraph",
+  "version": "0.1.0",
+  "scripts": {
+    "codegen": "graph codegen",
+    "build": "graph build",
+    "deploy": "goldsky subgraph deploy retrotoken/1.0.0 --path ."
+  },
+  "dependencies": {
+    "@graphprotocol/graph-ts": "^0.30.0"
+  },
+  "devDependencies": {
+    "@graphprotocol/graph-cli": "^0.93.0"
+  }
+}
