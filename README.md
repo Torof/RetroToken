@@ -42,7 +42,7 @@ The application features a nostalgic retro design with vibrant colors, pixelated
     </td>
     <td>
       <img src="https://img.shields.io/badge/The_Graph-6747ED?style=for-the-badge&logo=thegraph&logoColor=white" alt="The Graph" /><br/>
-      <img src="https://img.shields.io/badge/Alchemy-0C0F1E?style=for-the-badge&logo=alchemy&logoColor=white" alt="Alchemy" /><br/>
+      <img src="https://img.shields.io/badge/Goldsky-000000?style=for-the-badge&logo=ethereum&logoColor=white" alt="Goldsky" /><br/>
       <img src="https://img.shields.io/badge/Hardhat_Ignition-FFD700?style=for-the-badge&logo=ethereum&logoColor=black" alt="Hardhat Ignition" />
     </td>
   </tr>
@@ -80,12 +80,12 @@ The data indexing layer for transaction history:
 
 - Custom schema for tracking mint, burn, and transfer events
 - GraphQL API for querying historical transactions
-- Deployed on Alchemy Subgraphs (powered by The Graph Protocol)
+- Deployed on Goldsky (powered by The Graph Protocol)
 - Enables persistent transaction history across sessions
 
 ## 🔍 Subgraph Integration
 
-RetroToken uses The Graph Protocol via Alchemy Subgraphs for efficient blockchain data indexing:
+RetroToken uses The Graph Protocol via Goldsky for efficient blockchain data indexing:
 
 ### Features
 
@@ -95,9 +95,7 @@ RetroToken uses The Graph Protocol via Alchemy Subgraphs for efficient blockchai
 
 ### Subgraph Endpoints
 
-- **Playground**: https://subgraph.satsuma-prod.com/[YOUR-TEAM]/retrotoken/playground
-- **GraphQL API**: https://subgraph.satsuma-prod.com/[YOUR-KEY]/[YOUR-TEAM]/retrotoken/api
-- **Indexing Status**: https://subgraph.satsuma-prod.com/[YOUR-KEY]/[YOUR-TEAM]/retrotoken/status
+- **GraphQL API**: https://api.goldsky.com/api/public/project_cml5rb05k6krv01tt7lbs1lm8/subgraphs/retrotoken/1.0.0/gn
 
 ### Local Development
 
@@ -123,13 +121,10 @@ graph codegen
 graph build
 ```
 
-5. Deploy to Alchemy Subgraphs:
+5. Deploy to Goldsky:
 ```bash
-graph deploy retrotoken \
-  --version-label v0.0.1 \
-  --node https://subgraphs.alchemy.com/api/subgraphs/deploy \
-  --deploy-key YOUR_DEPLOY_KEY \
-  --ipfs https://ipfs.satsuma.xyz
+goldsky login
+npm run deploy
 ```
 
 ## ⚙️ Installation & Setup

@@ -1,8 +1,8 @@
 // src/utils/subgraphClient.ts
 import { Transaction } from './contract';
 
-// Subgraph endpoint from Alchemy
-const SUBGRAPH_URL = "https://subgraph.satsuma-prod.com/917e8e8053d8/bobbys-team--199473/retrotoken/api";
+// Subgraph endpoint from Goldsky
+const SUBGRAPH_URL = "https://api.goldsky.com/api/public/project_cml5rb05k6krv01tt7lbs1lm8/subgraphs/retrotoken/1.0.0/gn";
 
 // GraphQL query to get user transactions
 const GET_USER_TRANSACTIONS = `
